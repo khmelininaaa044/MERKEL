@@ -1,0 +1,114 @@
+.catalog {
+  padding-top: calc(64px + 60px);
+  background: #fff;
+  min-height: 100vh;
+}
+
+.catalog__intro {
+  margin: 0 auto 60px;
+  text-align: center;
+  font-size: 24px;
+  line-height: 1.4;
+  padding: 0 40px;
+}
+
+.catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 0 40px;
+}
+
+/* Подпись бренда под сеткой — стиль как about, но по центру */
+.catalog__brand {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  padding-bottom: 60px;
+}
+
+.catalog__col {
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px 40px;
+}
+
+.catalog__item + .catalog__item {
+  margin-top: -40px;
+}
+
+.catalog__item-non-margin {
+  margin-top: 0px !important;
+}
+
+/* catalog__item — строка: [img-col | price].
+   align-self прижимает карточку к левому или правому краю колонки. */
+.catalog__item {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  align-self: flex-start;
+}
+
+.catalog__item--reversed {
+  flex-direction: row-reverse;
+  align-self: flex-end;
+}
+
+/* img-col — колонка: фото сверху, текст по центру снизу */
+.catalog__img-col {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.catalog__img-wrap {
+  width: 100%;
+}
+
+.catalog__img-wrap img {
+  object-fit: contain;
+  display: block;
+  transform-origin: center bottom;
+  transition: transform 0.4s ease;
+}
+
+.catalog__item:hover .catalog__img-wrap img {
+  transform: scale(1.02);
+}
+
+.catalog__price {
+  font-family: 'PT Sans', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  white-space: nowrap;
+  align-self: center;
+}
+
+.catalog__text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  z-index: 2;
+}
+
+.catalog__name {
+  font-family: 'PT Sans', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 15px;
+}
+
+.catalog__desc {
+  font-family: 'PT Sans', sans-serif;
+  font-size: 12px;
+  line-height: 15px;
+  color: #333;
+}

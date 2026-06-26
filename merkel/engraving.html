@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Гравюра — MERKEL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Inter:wght@400;500;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a href="index.html" class="header__logo">MERKEL</a>
+      <nav class="header__nav">
+        <a href="about.html" class="header__link">о нас</a>
+        <a href="catalog.html" class="header__link">коллекция</a>
+        <a href="contacts.html" class="header__link">контакты</a>
+        <a href="engraving.html" class="header__link header__link--active">гравюра</a>
+      </nav>
+    </header>
+
+    <main class="page-content">
+      <section class="engr__hero">
+        <p class="engr__tagline">Оставь свой след в нашей истории.</p>
+      </section>
+
+      <section class="engr__bottle">
+        <div class="engr__bottle-figures" id="engrBottleFigures"></div>
+        <video
+          id="engrBottleVideo"
+          src="video/engr-bottle.mp4"
+          poster="images/gravure.webp"
+          muted
+          loop
+          playsinline
+          preload="auto"
+        ></video>
+      </section>
+
+      <section class="engr__desc">
+        <p>Гравировка наносится вручную на стекло флакона.<br />Твоя или того кому ты даришь.</p>
+      </section>
+
+      <section class="engr__steps">
+        <div class="engr__steps-figures" id="stepsFigures" aria-hidden="true"></div>
+        <h2 class="engr__steps-title">Как это работает?</h2>
+
+        <div class="engr__step engr__step--right">
+          <span class="engr__step-num">01</span>
+          <div class="engr__step-body">
+            <strong>Выбери аромат</strong>
+            <p>Выбери любой аромат из коллекции MERKEL который хочешь персонализировать.</p>
+          </div>
+        </div>
+
+        <div class="engr__step">
+          <span class="engr__step-num">02</span>
+          <div class="engr__step-body">
+            <strong>Оставь текст</strong>
+            <p>
+              Напиши нам имя, дату, слово или фразу до 20 символов. Мы позаботимся об остальном.
+            </p>
+          </div>
+        </div>
+
+        <div class="engr__step engr__step--right">
+          <span class="engr__step-num">03</span>
+          <div class="engr__step-body">
+            <strong>Получи свой Флакон</strong>
+            <p>С гравировкой готовится в течение 3–5 дней и доставляется в фирменной упаковке.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="engr__marquee-section">
+        <div class="engr__marquee">
+          <div class="engr__marquee-track">
+            <img loading="lazy" decoding="async" src="images/best5.webp" alt="" width="193" height="323" />
+            <img loading="lazy" decoding="async" src="images/best6.webp" alt="" width="246" height="629" />
+            <img loading="lazy" decoding="async" src="images/best7.webp" alt="" width="266" height="289" />
+            <img loading="lazy" decoding="async"
+              class="engr__marquee-sep"
+              src="images/best3.webp"
+              alt=""
+              width="310"
+              height="346"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="engr__cta">
+        <a href="contacts.html" class="engr__cta-link btn-yellow">Заказать гравировку</a>
+      </section>
+    </main>
+
+    <script type="module" src="/js/marquee.js"></script>
+    <script type="module">
+      import { gsap } from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+      import { buildFigures } from '/js/figures.js';
+      import { pulseGlow } from '/js/effects.js';
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.from('.engr__tagline', {
+        y: 50,
+        opacity: 0,
+        duration: 1.1,
+        ease: 'power3.out',
+        delay: 0.2,
+      });
+
+      // Флакон-видео: сразу виден кадр (poster — gravure.png), запуск с задержкой
+      const bottle = document.getElementById('engrBottleVideo');
+      if (bottle) {
+        setTimeout(() => bottle.play().catch(() => {}), 1000);
+      }
+      document.querySelectorAll('.engr__step').forEach((el) => {
+        const fromRight = el.classList.contains('engr__step--right');
+        gsap.from(el, {
+          scrollTrigger: { trigger: el, start: 'top 80%' },
+          x: fromRight ? 40 : -40,
+          opacity: 0,
+          duration: 0.8,
+          ease: 'power2.out',
+        });
+      });
+
+      // Декоративные фигуры в секции «Как это работает»: по пустым краям
+      // (шаги узкие и чередуются слева/справа). Появляются при въезде секции.
+      const STEPS_FIGS = [
+        // заголовок — оба верхних угла
+        { t: 'spark8', x: 5, y: 5, s: 70, c: '#f2c94c' },
+        { t: 'dot', x: 15, y: 3, s: 28, c: '#ff2e93' },
+        { t: 'star5', x: 92, y: 5, s: 48, c: '#7fb2f0' },
+        { t: 'spark8', x: 84, y: 9, s: 56, c: '#5fe3d0' },
+        // шаг 01 (контент справа) → фигуры слева
+        { t: 'star5', x: 8, y: 21, s: 60, c: '#e01b1b' },
+        { t: 'dot', x: 18, y: 27, s: 34, c: '#a44bf0' },
+        { t: 'spark8', x: 3, y: 33, s: 50, c: '#27ae60' },
+        { t: 'dot', x: 14, y: 16, s: 22, c: '#9ee43a' },
+        // шаг 02 (контент слева) → фигуры справа
+        { t: 'spark8', x: 93, y: 46, s: 66, c: '#ff2e93' },
+        { t: 'star5', x: 85, y: 54, s: 44, c: '#2222e0' },
+        { t: 'dot', x: 96, y: 40, s: 30, c: '#f2912b' },
+        { t: 'star5', x: 90, y: 61, s: 36, c: '#9ee43a' },
+        // шаг 03 (контент справа) → фигуры слева
+        { t: 'spark8', x: 7, y: 73, s: 62, c: '#f2912b' },
+        { t: 'star5', x: 16, y: 81, s: 52, c: '#5fe3d0' },
+        { t: 'dot', x: 4, y: 67, s: 26, c: '#ff79c0' },
+        { t: 'spark8', x: 13, y: 90, s: 56, c: '#a44bf0' },
+        { t: 'dot', x: 22, y: 73, s: 22, c: '#c0152b' },
+        // нижний правый угол
+        { t: 'star5', x: 90, y: 85, s: 48, c: '#f2c94c' },
+        { t: 'dot', x: 96, y: 92, s: 40, c: '#111111' },
+        { t: 'spark8', x: 84, y: 94, s: 58, c: '#2222e0' },
+      ];
+      const ENGR_BOTTLE_FIGS = [
+        // левая сторона (x: 2–32)
+        { t: 'spark8', x: 6, y: 3, s: 70, c: '#f2c94c' },
+        { t: 'dot', x: 16, y: 7, s: 28, c: '#111111' },
+        { t: 'star5', x: 26, y: 5, s: 54, c: '#5fe3d0' },
+        { t: 'dot', x: 8, y: 13, s: 22, c: '#ff2e93' },
+        { t: 'star5', x: 20, y: 16, s: 44, c: '#9ee43a' },
+        { t: 'spark8', x: 30, y: 11, s: 60, c: '#a44bf0' },
+
+        { t: 'spark8', x: 5, y: 25, s: 90, c: '#9ee43a' },
+        { t: 'star5', x: 18, y: 28, s: 64, c: '#2222e0' },
+        { t: 'dot', x: 28, y: 22, s: 36, c: '#a44bf0' },
+        { t: 'spark8', x: 12, y: 33, s: 52, c: '#e01b1b' },
+        { t: 'dot', x: 32, y: 30, s: 30, c: '#f2912b' },
+
+        { t: 'star5', x: 6, y: 42, s: 84, c: '#f2912b' },
+        { t: 'spark8', x: 22, y: 38, s: 48, c: '#5fe3d0' },
+        { t: 'dot', x: 14, y: 48, s: 26, c: '#f2c94c' },
+        { t: 'star5', x: 30, y: 44, s: 72, c: '#ff2e93' },
+
+        { t: 'spark8', x: 8, y: 55, s: 74, c: '#111111' },
+        { t: 'dot', x: 24, y: 58, s: 40, c: '#27ae60' },
+        { t: 'star5', x: 16, y: 62, s: 56, c: '#2222e0' },
+        { t: 'spark8', x: 32, y: 56, s: 66, c: '#f2c94c' },
+
+        { t: 'star5', x: 10, y: 70, s: 72, c: '#ff2e93' },
+        { t: 'dot', x: 26, y: 67, s: 44, c: '#a44bf0' },
+        { t: 'spark8', x: 4, y: 77, s: 88, c: '#5fe3d0' },
+        { t: 'dot', x: 18, y: 74, s: 32, c: '#e01b1b' },
+        { t: 'star5', x: 30, y: 72, s: 60, c: '#9ee43a' },
+
+        { t: 'dot', x: 12, y: 84, s: 40, c: '#27ae60' },
+        { t: 'spark8', x: 28, y: 80, s: 78, c: '#f2c94c' },
+        { t: 'star5', x: 6, y: 90, s: 50, c: '#2222e0' },
+        { t: 'dot', x: 22, y: 88, s: 24, c: '#ff2e93' },
+        { t: 'spark8', x: 32, y: 86, s: 92, c: '#a44bf0' },
+
+        { t: 'star5', x: 14, y: 95, s: 48, c: '#f2912b' },
+        { t: 'dot', x: 28, y: 93, s: 34, c: '#5fe3d0' },
+
+        // правая сторона (x: 68–98)
+        { t: 'dot', x: 84, y: 4, s: 26, c: '#a44bf0' },
+        { t: 'star5', x: 72, y: 7, s: 68, c: '#2222e0' },
+        { t: 'spark8', x: 94, y: 3, s: 74, c: '#f2912b' },
+        { t: 'dot', x: 68, y: 12, s: 38, c: '#27ae60' },
+        { t: 'star5', x: 88, y: 10, s: 52, c: '#ff2e93' },
+
+        { t: 'dot', x: 76, y: 20, s: 42, c: '#111111' },
+        { t: 'star5', x: 96, y: 18, s: 96, c: '#5fe3d0' },
+        { t: 'spark8', x: 68, y: 25, s: 58, c: '#e01b1b' },
+        { t: 'dot', x: 84, y: 22, s: 30, c: '#9ee43a' },
+        { t: 'star5', x: 74, y: 28, s: 64, c: '#f2c94c' },
+
+        { t: 'spark8', x: 92, y: 34, s: 62, c: '#e01b1b' },
+        { t: 'dot', x: 70, y: 38, s: 46, c: '#f2912b' },
+        { t: 'star5', x: 82, y: 35, s: 80, c: '#2222e0' },
+        { t: 'spark8', x: 96, y: 40, s: 54, c: '#a44bf0' },
+
+        { t: 'dot', x: 74, y: 48, s: 32, c: '#f2c94c' },
+        { t: 'star5', x: 90, y: 44, s: 88, c: '#5fe3d0' },
+        { t: 'spark8', x: 68, y: 52, s: 70, c: '#9ee43a' },
+        { t: 'dot', x: 96, y: 50, s: 28, c: '#ff2e93' },
+        { t: 'star5', x: 80, y: 55, s: 60, c: '#e01b1b' },
+
+        { t: 'spark8', x: 72, y: 62, s: 78, c: '#9ee43a' },
+        { t: 'dot', x: 92, y: 60, s: 50, c: '#111111' },
+        { t: 'star5', x: 84, y: 66, s: 44, c: '#27ae60' },
+        { t: 'spark8', x: 68, y: 68, s: 86, c: '#f2c94c' },
+
+        { t: 'dot', x: 78, y: 72, s: 36, c: '#a44bf0' },
+        { t: 'star5', x: 94, y: 70, s: 62, c: '#2222e0' },
+        { t: 'spark8', x: 70, y: 78, s: 90, c: '#5fe3d0' },
+        { t: 'dot', x: 86, y: 76, s: 40, c: '#f2912b' },
+
+        { t: 'star5', x: 74, y: 84, s: 72, c: '#ff2e93' },
+        { t: 'spark8', x: 96, y: 82, s: 86, c: '#5fe3d0' },
+        { t: 'dot', x: 82, y: 88, s: 44, c: '#e01b1b' },
+        { t: 'star5', x: 68, y: 90, s: 56, c: '#9ee43a' },
+        { t: 'spark8', x: 90, y: 86, s: 68, c: '#111111' },
+
+        { t: 'dot', x: 76, y: 94, s: 36, c: '#a44bf0' },
+        { t: 'spark8', x: 70, y: 98, s: 74, c: '#f2c94c' },
+      ];
+      buildFigures(document.getElementById('stepsFigures'), STEPS_FIGS);
+
+      buildFigures(document.getElementById('engrBottleFigures'), ENGR_BOTTLE_FIGS);
+
+      pulseGlow('.engr__cta-link');
+    </script>
+  </body>
+</html>

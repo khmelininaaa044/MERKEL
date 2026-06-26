@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MERKEL Perfume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Sans+Caption:wght@700&family=Inter:wght@400;500;800&family=Alumni+Sans+SC:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- PRELOADER -->
+    <div class="preloader" id="preloader">
+      <div class="preloader__letter preloader__letter--m">M</div>
+      <div class="preloader__letter preloader__letter--e1">E</div>
+      <div class="preloader__letter preloader__letter--r">R</div>
+
+      <div class="preloader__letter preloader__letter--l">L</div>
+      <div class="preloader__letter preloader__letter--e2">E</div>
+
+      <div class="preloader__letter preloader__letter--k">K</div>
+      <div class="preloader__face">
+        <div class="preloader__face-strip preloader__face-strip--1">
+          <img width="896" height="1200" src="images/face.webp" alt="" />
+        </div>
+        <div class="preloader__face-strip preloader__face-strip--2">
+          <img width="896" height="1200" src="images/face.webp" alt="" />
+        </div>
+        <div class="preloader__face-strip preloader__face-strip--3">
+          <img width="896" height="1200" src="images/face.webp" alt="" />
+        </div>
+      </div>
+      <div class="preloader__final">MERKEL</div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header__logo">MERKEL</div>
+      <nav class="header__nav">
+        <a href="about.html" class="header__link">о нас</a>
+        <a href="catalog.html" class="header__link">коллекция</a>
+        <a href="contacts.html" class="header__link">контакты</a>
+        <a href="engraving.html" class="header__link">гравюра</a>
+      </nav>
+    </header>
+
+    <!-- MARQUEE -->
+    <div class="marquee">
+      <div class="marquee__track">
+        <span>one spray. dirty flashbacks only.&nbsp;&nbsp;&nbsp;</span>
+        <span>one spray. dirty flashbacks only.&nbsp;&nbsp;&nbsp;</span>
+        <span>one spray. dirty flashbacks only.&nbsp;&nbsp;&nbsp;</span>
+        <span>one spray. dirty flashbacks only.&nbsp;&nbsp;&nbsp;</span>
+        <span>one spray. dirty flashbacks only.&nbsp;&nbsp;&nbsp;</span>
+        <span>one spray. dirty flashbacks only.&nbsp;&nbsp;&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- HERO SCENE: хиро (экран 1) + intro (экран 2), голова едет по диагонали -->
+    <div class="hero-scene">
+      <!-- Лицо во fixed-обёртке: диагональ двигает само лицо, а обёртка
+           после парковки уезжает вверх вместе со скроллом секции -->
+      <div class="site-face-wrap">
+        <img width="896" height="1200" class="site-face" src="images/face.webp" alt="" />
+      </div>
+
+      <section class="hero">
+        <div class="hero__figures" id="heroFigures" aria-hidden="true"></div>
+        <div class="hero__content">
+          <h1 class="hero__title">
+            Каждый оставляет след. <br />Невидимый, но абсолютно <br />уникальный
+          </h1>
+          <p class="hero__label">MERKEL Perfume</p>
+        </div>
+      </section>
+
+      <!-- INTRO: справа контент, слева — место, куда по диагонали приезжает голова -->
+      <section class="intro">
+        <div class="intro__content">
+          <h2 class="intro__title">След, который<br />остаётся с тобой</h2>
+          <p class="intro__desc">
+            Аромат — это память. Один флакон хранит десятки историй, и каждая раскрывается только на
+            твоей коже. Мы не делаем духи «для всех» — мы создаём формулу, которая становится твоей.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIDEO: обычная секция -->
+    <section class="video-section">
+      <div class="video-section__advert" aria-hidden="true">РЕКЛАМА</div>
+      <div class="video-section__placeholder">
+        <video src="video/hero-video.mp4" preload="auto"></video>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="about__figures" id="aboutFigures" aria-hidden="true"></div>
+      <h2 class="about__title">
+        <span
+          >Мы с<span class="about__o"><img loading="lazy" decoding="async" width="896" height="1200" src="images/about1.webp" alt="о" /></span>здаем ф<span
+            class="about__o"
+            ><img loading="lazy" decoding="async" width="896" height="1200" src="images/about1.webp" alt="о" /></span
+          >рмулу.</span
+        >
+        <span
+          >Ты с<span class="about__o"><img loading="lazy" decoding="async" width="896" height="1200" src="images/about1.webp" alt="о" /></span>здаешь ар<span
+            class="about__o"
+            ><img loading="lazy" decoding="async" width="896" height="1200" src="images/about1.webp" alt="о" /></span
+          >мат.</span
+        >
+      </h2>
+      <a href="#" class="about__link btn-yellow">Больше о нас.</a>
+    </section>
+
+    <!-- BESTSELLERS -->
+    <section class="bestsellers" id="collection">
+      <div class="bestsellers__marquee">
+        <div class="bestsellers__marquee-track">
+          <span>бестселлеры&nbsp;&nbsp;&nbsp;</span>
+          <span>бестселлеры&nbsp;&nbsp;&nbsp;</span>
+          <span>бестселлеры&nbsp;&nbsp;&nbsp;</span>
+          <span>бестселлеры&nbsp;&nbsp;&nbsp;</span>
+          <span>бестселлеры&nbsp;&nbsp;&nbsp;</span>
+        </div>
+      </div>
+      <div class="bestsellers__grid">
+        <div class="bestsellers__col">
+          <div class="bestsellers__card bestsellers__card--start">
+            <div class="bestsellers__card-img">
+              <img loading="lazy" decoding="async" width="238" height="550" src="images/best1.webp" alt="SAM only 04 ME" />
+            </div>
+            <div class="bestsellers__card-text">
+              <p class="bestsellers__card-name">SAM only 04 ME</p>
+              <p class="bestsellers__card-desc">merkel perfume water<br />50ml</p>
+            </div>
+          </div>
+          <div class="bestsellers__card bestsellers__card--reversed" id="best2">
+            <div class="bestsellers__card-img">
+              <img loading="lazy" decoding="async" width="286" height="294" src="images/best2.webp" alt="SENIOR DURIK" />
+            </div>
+            <div class="bestsellers__card-text">
+              <p class="bestsellers__card-name">SENIOR DURIK</p>
+              <p class="bestsellers__card-desc">merkel car freshener</p>
+            </div>
+          </div>
+          <div class="bestsellers__card bestsellers__card--start">
+            <div class="bestsellers__card-img">
+              <img loading="lazy" decoding="async" width="392" height="397" src="images/best3.webp" alt="CANDLE JENNER" />
+            </div>
+            <div class="bestsellers__card-text">
+              <p class="bestsellers__card-name">CANDLE JENNER</p>
+              <p class="bestsellers__card-desc">merkel aroma candle</p>
+            </div>
+          </div>
+        </div>
+        <div class="bestsellers__col">
+          <div class="bestsellers__card">
+            <div class="bestsellers__card-img">
+              <img loading="lazy" decoding="async" width="280" height="275" src="images/best4.webp" alt="DURIK TWINS" />
+            </div>
+            <div class="bestsellers__card-text">
+              <p class="bestsellers__card-name">DURIK TWINS</p>
+              <p class="bestsellers__card-desc">merkel car freshener</p>
+            </div>
+          </div>
+          <div class="bestsellers__card">
+            <div class="bestsellers__card-img">
+              <img loading="lazy" decoding="async" width="275" height="280" src="images/best5.webp" alt="SAM only 04 ME" />
+            </div>
+            <div class="bestsellers__card-text">
+              <p class="bestsellers__card-name">SAM only 04 ME</p>
+              <p class="bestsellers__card-desc">merkel perfume water<br />15ml</p>
+            </div>
+          </div>
+          <div class="bestsellers__card" id="best6">
+            <div class="bestsellers__card-img">
+              <img loading="lazy" decoding="async" width="246" height="630" src="images/best6.webp" alt="ANDY MY 88 SKIN" />
+            </div>
+            <div class="bestsellers__card-text">
+              <p class="bestsellers__card-name">ANDY MY 88 SKIN</p>
+              <p class="bestsellers__card-desc">merkel perfume water<br />100ml</p>
+            </div>
+          </div>
+        </div>
+        <div class="bestsellers__col">
+          <div class="bestsellers__card">
+            <div class="bestsellers__card-img">
+              <img loading="lazy" decoding="async" width="230" height="250" src="images/best7.webp" alt="TAYLOR to none,but 052" />
+            </div>
+            <div class="bestsellers__card-text">
+              <p class="bestsellers__card-name">TAYLOR to none,but 052</p>
+              <p class="bestsellers__card-desc">merkel perfume water<br />15ml</p>
+            </div>
+          </div>
+          <div class="bestsellers__card bestsellers__card--start">
+            <div class="bestsellers__card-img">
+              <img loading="lazy" decoding="async" width="163" height="299" src="images/best8.webp" alt="JUNIOR DURIK" />
+            </div>
+            <div class="bestsellers__card-text">
+              <p class="bestsellers__card-name">JUNIOR DURIK</p>
+              <p class="bestsellers__card-desc">merkel car freshener</p>
+            </div>
+          </div>
+          <div class="bestsellers__card bestsellers__card--reversed" id="best9">
+            <div class="bestsellers__card-img">
+              <img loading="lazy" decoding="async" width="400" height="770" src="images/best9.webp" alt="GEORGE 22 MASELF" />
+            </div>
+            <div class="bestsellers__card-text">
+              <p class="bestsellers__card-name">GEORGE 22 MASELF</p>
+              <p class="bestsellers__card-desc">merkel home perfume water<br />60ml</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGRAVING -->
+    <section class="engraving" id="engraving">
+      <div class="engraving__figures" id="engravingFigures" aria-hidden="true"></div>
+      <div class="engraving__media">
+        <div class="engraving__image-wrapper">
+          <!-- Нижнее изображение (с гравировкой) -->
+          <img loading="lazy" decoding="async" width="662" height="883" class="engraving__image engraving__image--engraved" src="images/engrave-on.webp" alt="" />
+
+          <!-- Верхнее изображение (без гравировки) -->
+          <img loading="lazy" decoding="async" width="662" height="883" class="engraving__image engraving__image--clean" src="images/engrave-off.webp" alt="" />
+        </div>
+      </div>
+      <div class="engraving__content">
+        <p class="engraving__sub">Персонализация</p>
+        <div class="engraving__title">
+          <h2 class="engraving__title-text">СДЕЛАЙ ЕГО СВОИМ</h2>
+          <p class="engraving__title-subtext">
+            Добавь гравировку на флакон — имя /<br />
+            число / слово которое значит всё
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ CTA -->
+    <section class="quiz">
+      <h2 class="quiz__title">ХОЧЕШЬ УЗНАТЬ СВОЙ АРОМАТ?</h2>
+      <a href="contacts.html" class="quiz__link btn-yellow">Свяжись с нами</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p class="footer__logo">MERKEL</p>
+      <p class="footer__sub">PARFUMS</p>
+      <div class="footer__credits">
+        <div class="footer__team">
+          <p class="disabled">Преподаватели</p>
+          <p>Камила Рихтер</p>
+          <p>Артем Латышев</p>
+          <p>Аракелян Нона</p>
+        </div>
+        <div class="footer__init">
+          <div class="footer__course">
+            <p class="disabled">Группа</p>
+            <p>Б25УКИ02</p>
+          </div>
+          <div class="footer__course">
+            <p class="disabled">Дата</p>
+            <p>26.06.2026</p>
+          </div>
+        </div>
+      </div>
+      <h2 class="footer__name">ХМЕЛИНИНА АЛИНА</h2>
+    </footer>
+
+    <script type="module" src="/js/marquee.js"></script>
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>
