@@ -1,0 +1,355 @@
+/* ─── Общие утилиты для внутренних страниц ───────── */
+
+.page-content {
+  padding-top: 64px;
+  min-height: 100vh;
+}
+
+.header__logo {
+  text-decoration: none;
+  color: #000;
+}
+
+/* ─── О НАС ───────────────────────────────────────── */
+
+.about-page__title {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 0 20px;
+  font-family: 'PT Sans', sans-serif;
+  font-weight: 400;
+  font-size: 60px;
+  line-height: 1;
+  text-align: center;
+}
+
+.about-page__cube {
+  padding: 20px 40px 60px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Стейдж — рамка фигур вокруг видео. Чуть уже секции, по центру.
+   Фикс. аспект (как у Frame 53 (1)) задаёт высоту для % фигур. */
+.about-page__cube-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1426 / 1194;
+  margin: 0 auto;
+}
+
+/* Видео — в центральной «дырке» рамки */
+.about-page__cube video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  width: 38%;
+  height: auto;
+  display: block;
+}
+
+.about-page__content {
+  padding: 60px 40px;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.about-page__text {
+  font-family: 'PT Sans', sans-serif;
+  font-size: 24px;
+}
+
+.about-page__text-right {
+  margin-top: 100px;
+  margin-bottom: 80px;
+  text-align: right;
+}
+
+.about-page__photo {
+  min-height: 650px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.about-page__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.about-page__footer-text {
+  padding: 60px 40px;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'PT Sans', sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  position: relative;
+  text-align: center;
+}
+
+.about-page__brand {
+  position: absolute;
+  bottom: 15px;
+  right: 35px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* ─── ГРАВЮРА ─────────────────────────────────────── */
+
+.engr__hero {
+  padding: 80px 40px 40px;
+  max-width: 900px;
+}
+
+.engr__bottle {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 40px 40px 0;
+}
+.engr__bottle video {
+  position: relative;
+  z-index: 1;
+}
+
+.engr__bottle img,
+.engr__bottle video {
+  width: 373px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 109px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Картинка-постер: срезаем пару px снизу (артефакт у края) */
+.engr__bottle img {
+  clip-path: inset(0 0 2px 0 round 109px);
+}
+
+/* Видео сохраняет исходную высоту флакона (картинка была 373×950),
+   справа срезаем пару px (артефакт у края) */
+.engr__bottle video {
+  height: 950px;
+  clip-path: inset(0 2px 0 0 round 109px);
+}
+
+.engr__tagline {
+  font-family: 'PT Sans', sans-serif;
+  font-weight: 400;
+  font-size: clamp(24px, 3vw, 44px);
+  line-height: 1.2;
+}
+
+.engr__desc {
+  padding: 10px 40px;
+  max-width: 780px;
+  font-family: 'PT Sans', sans-serif;
+  font-size: 25px;
+  line-height: 1.5;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.engr__steps {
+  padding: 60px 40px 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.engr__steps-title,
+.engr__step {
+  position: relative;
+  z-index: 1;
+}
+
+.engr__steps-title {
+  font-family: 'PT Sans', sans-serif;
+  font-weight: 400;
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1.3;
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.engr__step {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  padding: 40px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+  max-width: 700px;
+}
+
+.engr__step--right {
+  flex-direction: row-reverse;
+  text-align: right;
+  margin-left: auto;
+}
+
+.engr__step:last-child {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.engr__step-num {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1;
+  min-width: 80px;
+  flex-shrink: 0;
+}
+
+.engr__step-body {
+  font-family: 'PT Sans', sans-serif;
+  font-size: 25px;
+  line-height: 1.4;
+}
+
+.engr__step-body strong {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.engr__marquee-section {
+  overflow: hidden;
+  padding: 40px 0;
+}
+
+.engr__marquee {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.engr__marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 48px;
+  animation: marquee 16s linear infinite;
+}
+
+.engr__marquee-track img {
+  height: 156px;
+  width: auto;
+  display: block;
+}
+
+.engr__marquee-track .engr__marquee-sep {
+  height: 102px;
+  margin: 0 60px; /* доп. отступ вокруг разделителя сверх общего gap */
+}
+
+.engr__cta {
+  padding: 80px 40px;
+  display: flex;
+  justify-content: center;
+}
+
+.engr__cta-link {
+  font-family: 'PT Sans', sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  padding: 12px 32px;
+  letter-spacing: -1px;
+}
+
+/* ─── КОНТАКТЫ ────────────────────────────────────── */
+
+.contacts {
+  padding-top: 64px;
+  min-height: 100vh;
+}
+
+.contacts__headline {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'PT Sans', sans-serif;
+  font-weight: 500;
+  font-size: 80px;
+  line-height: 1.1;
+  padding: 40px 40px 0;
+  gap: 20px;
+  z-index: 2;
+}
+
+.contacts__headline-left {
+  text-align: left;
+}
+.contacts__headline-right {
+  text-align: right;
+}
+
+.contacts__body {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 40px;
+  padding: 40px 55px 80px;
+  align-items: start;
+}
+
+/* Видео-контейнер 450×700 центрирован в средней колонке, лежит над фигурами */
+.contacts__photo {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  width: 450px;
+  height: 700px;
+}
+
+.contacts__photo video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.contacts__info {
+  position: relative;
+  z-index: 1;
+  padding: 40px 0;
+  max-height: 750px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.contacts__info-block {
+  font-family: 'PT Sans', sans-serif;
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+.contacts__aside {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  margin: auto 0;
+  text-align: right;
+  font-family: 'PT Sans', sans-serif;
+  font-size: 22px;
+  line-height: 1.5;
+}

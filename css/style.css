@@ -1,0 +1,728 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --yellow: #fff700;
+  --dark: #1a1a1a;
+  --gray: #b1b1b1;
+  --bg: #fffbfb;
+  --header-h: 64px;
+  --section-gap: 120px; /* единый вертикальный зазор между секциями после видео */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html.is-loading {
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: #000;
+  font-family: 'PT Sans', sans-serif;
+  overflow-x: hidden;
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+/* ─── СЛОЙ ДЕКОРАТИВНЫХ ФИГУР ───────────────────────
+   Единый слой для всех секций — класс навешивает buildFigures() */
+.fig-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.fig-layer svg {
+  position: absolute;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* Жёлтая кнопка-ссылка — общая база (глоу-пульс навешивает pulseGlow) */
+.btn-yellow {
+  display: inline-block;
+  color: #000;
+  text-decoration: underline;
+  background: var(--yellow);
+  border-radius: 10px;
+  will-change: transform;
+}
+
+/* ─── PRELOADER ───────────────────────────────────── */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000;
+  overflow: hidden;
+}
+
+.preloader__letter {
+  position: absolute;
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 237px;
+  line-height: 1;
+  color: var(--yellow);
+  user-select: none;
+}
+
+/* Позиции из Figma (1440×900) */
+.preloader__letter--m {
+  left: 15.3%;
+  top: 12.7%;
+}
+.preloader__letter--e1 {
+  left: 61.3%;
+  top: 9%;
+}
+.preloader__letter--r {
+  left: 88.6%;
+  top: 19.4%;
+}
+.preloader__letter--k {
+  left: 2.9%;
+  top: 57.3%;
+}
+.preloader__letter--e2 {
+  left: 31.8%;
+  top: 69.6%;
+}
+.preloader__letter--l {
+  left: 74.1%;
+  top: 57.3%;
+}
+
+/* Face collage — pill shape в центре */
+.preloader__face {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 362px;
+  border-radius: 150px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.preloader__face-strip {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.preloader__face-strip img {
+  position: absolute;
+  width: 100%;
+  height: 300%;
+  object-fit: cover;
+}
+
+.preloader__face-strip--1 img {
+  top: 0;
+}
+.preloader__face-strip--2 img {
+  top: -100%;
+}
+.preloader__face-strip--3 img {
+  top: -200%;
+}
+
+/* Финальный экран — чёрный с надписью */
+.preloader__final {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: clamp(80px, 17vw, 250px);
+  color: #fff;
+  opacity: 0;
+  background: #000;
+  letter-spacing: -4px;
+}
+
+/* ─── HEADER ─────────────────────────────────────── */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 40px;
+  background: var(--yellow);
+}
+
+.header__logo {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 25px;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+  color: #000;
+}
+
+.header__nav {
+  display: flex;
+  gap: 12px;
+}
+
+.header__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 20px;
+  background: #fff;
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  color: #000;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.header__link:hover {
+  background: #f0f0f0;
+}
+
+.header__link--active {
+  background: var(--yellow);
+  outline: 2px solid #000;
+}
+
+/* ─── MARQUEE ─────────────────────────────────────── */
+.marquee {
+  position: absolute;
+  top: 64px;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.marquee__track {
+  display: inline-flex;
+  animation: marquee 20s linear infinite;
+  font-family: 'PT Sans Caption', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ─── HERO SCENE (хиро + описание, голова едет внутри) ─ */
+.hero-scene {
+  position: relative;
+  z-index: 2; /* поднимает сцену (и fixed-лицо) над остальным */
+}
+
+/* Экран 1 — хиро с заголовком (голова fixed по центру) */
+.hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Экран 2 — intro: справа контент, слева приезжает голова */
+.intro {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Обёртка на весь экран — fixed. После парковки уезжает вверх со скроллом */
+.site-face-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.site-face {
+  position: absolute;
+  top: calc(50% + 32px);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 436px;
+  height: 525px;
+  object-fit: cover;
+}
+
+.hero__content {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__title {
+  font-family: 'PT Sans', sans-serif;
+  font-weight: 700;
+  font-size: clamp(48px, 7vw, 101px);
+  line-height: 1.08;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0 40px;
+}
+
+.hero__label {
+  position: absolute;
+  bottom: 40px;
+  right: 40px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* ─── INTRO: контент справа ─────────────────────────── */
+.intro__content {
+  position: absolute;
+  top: 50%;
+  right: 7vw;
+  transform: translateY(-50%);
+  width: min(42vw, 540px);
+}
+
+.intro__title {
+  font-family: 'PT Sans', sans-serif;
+  font-weight: 700;
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  color: var(--dark);
+}
+
+.intro__desc {
+  margin-top: 24px;
+  font-size: clamp(15px, 1.3vw, 19px);
+  line-height: 1.6;
+  color: var(--dark);
+  max-width: 460px;
+}
+
+/* ─── VIDEO ───────────────────────────────────────── */
+.video-section {
+  margin-top: -50px;
+  position: relative;
+  min-height: calc(100vh - var(--header-h));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Надпись-заглушка, видна до раскрытия видео */
+.video-section__advert {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(80px, 18vw, 220px);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--dark);
+  user-select: none;
+  z-index: 1;
+}
+
+/* Видео-контейнер: не на всю ширину, жёлтые рамки по бокам */
+.video-section__placeholder {
+  position: relative;
+  z-index: 2;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  overflow: hidden;
+}
+
+.video-section__placeholder img,
+.video-section__placeholder video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ─── ABOUT ───────────────────────────────────────── */
+.about {
+  position: relative;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--section-gap) 40px 0;
+  overflow: hidden;
+}
+
+/* текст и кнопка — поверх фигур */
+.about__title,
+.about__link {
+  position: relative;
+  z-index: 1;
+}
+
+.about__title {
+  font-family: 'PT Sans', sans-serif;
+  font-weight: 400;
+  font-size: clamp(36px, 4.2vw, 60px);
+  letter-spacing: -3px;
+  text-align: center;
+  line-height: 1.3;
+  margin-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.about__o {
+  display: inline-block;
+  width: 0.72em;
+  border-radius: 999px;
+  overflow: hidden;
+  vertical-align: middle;
+  margin: 0 0.02em;
+  position: relative;
+  top: -0.05em;
+}
+
+.about__o img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.about__link {
+  font-size: 16px;
+  letter-spacing: -0.8px;
+  padding: 5px 27px;
+}
+
+/* Плавная встряска голов при наведении на текст about (маятник) */
+@keyframes about-shake {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-1px) rotate(4deg);
+  }
+}
+
+.about__title:hover .about__o {
+  animation: about-shake 0.5s ease-in-out infinite;
+}
+
+/* лёгкий разнобой, чтобы головы качались не синхронно */
+.about__title:hover .about__o:nth-of-type(2) {
+  animation-delay: 0.1s;
+}
+
+/* ─── BESTSELLERS ─────────────────────────────────── */
+.bestsellers {
+  padding: var(--section-gap) 0 0;
+  overflow: hidden;
+}
+
+.bestsellers__marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 20px 0;
+  margin-bottom: 40px;
+}
+
+.bestsellers__marquee-track {
+  display: inline-flex;
+  animation: marquee 18s linear infinite;
+  font-family: 'Alumni Sans SC', sans-serif;
+  font-weight: 700;
+  font-size: clamp(60px, 6.9vw, 100px);
+  letter-spacing: -3px;
+  line-height: 1;
+}
+
+.bestsellers__grid {
+  padding: 0 50px;
+  max-width: 100%;
+  gap: 60px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.bestsellers__col {
+  display: flex;
+  flex-direction: column;
+  padding: 0 40px;
+  width: 33%;
+}
+
+.bestsellers__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.bestsellers__card--start {
+  align-self: flex-start;
+}
+
+.bestsellers__card--reversed {
+  align-self: flex-end;
+}
+
+.bestsellers__card + .bestsellers__card {
+  margin-top: -20px;
+}
+
+#best2 {
+  margin-top: -100px;
+}
+#best6 {
+  margin-top: -40px;
+}
+#best9 {
+  margin-top: -200px;
+}
+
+.bestsellers__card-img {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bestsellers__card-img img {
+  width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.bestsellers__card-text {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.bestsellers__card-name {
+  font-family: 'PT Sans', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.bestsellers__card-desc {
+  font-size: 12px;
+  color: #444;
+}
+
+/* ─── ENGRAVING ───────────────────────────────────── */
+.engraving {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 900px;
+  padding: 150px 60px;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* фото и текст — поверх фигур */
+.engraving__media,
+.engraving__content {
+  position: relative;
+  z-index: 1;
+}
+.engraving__image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 883px;
+  overflow: hidden;
+}
+
+.engraving__image {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.engraving__image--engraved {
+  z-index: 1;
+}
+
+.engraving__image--clean {
+  z-index: 2;
+}
+
+.engraving__media {
+  width: 662px;
+  max-width: 100%;
+  height: auto;
+}
+
+.engraving__content {
+  height: 100%;
+  padding: 30px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.engraving__sub {
+  font-size: 25px;
+}
+.engraving__title {
+  margin-top: 315px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.engraving__title-text {
+  font-family: 'PT Sans', sans-serif;
+  font-weight: 700;
+  font-size: clamp(40px, 5vw, 74px);
+  line-height: 1;
+  text-align: center;
+}
+
+.engraving__title-subtext {
+  font-size: 25px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* ─── QUIZ ────────────────────────────────────────── */
+.quiz {
+  position: relative;
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--section-gap) 40px 0;
+  gap: 40px;
+}
+
+.quiz__title {
+  font-family: 'PT Sans', sans-serif;
+  font-weight: 400;
+  font-size: clamp(40px, 6.9vw, 100px);
+  letter-spacing: -5px;
+  text-align: center;
+  line-height: 1;
+}
+
+.quiz__link {
+  font-size: 25px;
+  letter-spacing: -1.25px;
+  padding: 4px 20px;
+}
+
+/* ─── FOOTER ──────────────────────────────────────── */
+.footer {
+  background: var(--dark);
+  color: #fefefe;
+  padding: 130px 0 0 0;
+  position: relative;
+  min-height: 630px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.footer__logo {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: clamp(100px, 17.4vw, 180px);
+  line-height: 90%;
+  letter-spacing: -2px;
+  text-align: center;
+}
+.footer__sub {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 60%;
+  text-align: center;
+}
+
+.footer__credits {
+  padding: 0 40px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.footer__team {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: 'PT Sans', sans-serif;
+  font-weight: 700;
+  font-size: 25px;
+}
+
+.footer__course {
+  font-family: 'PT Sans', sans-serif;
+  font-weight: 700;
+  font-size: 25px;
+  text-align: right;
+}
+.footer__credits .disabled {
+  color: #4a4848;
+}
+.footer__init {
+  display: flex;
+  gap: 115px;
+}
+
+.footer__name {
+  position: absolute;
+  bottom: -36px;
+  left:50%;
+  transform: translateX(-50%);
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 135px;
+  white-space: nowrap;
+  letter-spacing: 0;
+}

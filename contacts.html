@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Контакты — MERKEL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Inter:wght@400;500;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="header__logo">MERKEL</a>
+    <nav class="header__nav">
+      <a href="about.html" class="header__link">о нас</a>
+      <a href="catalog.html" class="header__link">коллекция</a>
+      <a href="contacts.html" class="header__link header__link--active">контакты</a>
+      <a href="engraving.html" class="header__link">гравюра</a>
+    </nav>
+  </header>
+
+  <main class="contacts">
+
+    <h1 class="contacts__headline">
+      <span class="contacts__headline-left">Твоя история</span>
+      <span class="contacts__headline-right">начинается здесь</span>
+    </h1>
+
+    <div class="contacts__body">
+      <div class="contacts__figures" id="contactsFigures" aria-hidden="true"></div>
+
+      <div class="contacts__info">
+        <p class="contacts__info-block">Каждый разговор начинается с одного сообщения. Напиши нам — про аромат, про гравировку, или просто потому что хочется.</p>
+        <p class="contacts__info-block">Найди нас здесь — [адрес бутика]<br>Вт–Вс, 11:00–20:00</p>
+        <p class="contacts__info-block">Пиши, звони, приходи — [телефон]<br>********@merkel.parfums</p>
+      </div>
+
+      <div class="contacts__photo">
+        <video
+          id="contactsVideo"
+          src="video/contacts-video.mp4"
+          poster="images/contacts-poster.webp"
+          controls
+          playsinline
+          preload="auto"
+        ></video>
+      </div>
+
+      <div class="contacts__aside">
+        <p>Мы читаем каждое сообщение.<br>Без исключений.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <script type="module">
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    import { buildFigures } from "/js/figures.js";
+    gsap.registerPlugin(ScrollTrigger);
+
+    const tl = gsap.timeline({ delay: 0.2 });
+    tl.from('.contacts__headline-left',  { x: -80, opacity: 0, duration: 1,   ease: 'power3.out' })
+      .from('.contacts__headline-right', { x:  80, opacity: 0, duration: 1,   ease: 'power3.out' }, 0)
+      .from('.contacts__info-block',     { y:  30, opacity: 0, duration: 0.7, ease: 'power2.out', stagger: 0.15 }, 0.4)
+      .from('.contacts__photo',          { scale: 0.95, opacity: 0, duration: 0.9, ease: 'power2.out' }, 0.3)
+      .from('.contacts__aside',          { x: 40, opacity: 0, duration: 0.8, ease: 'power2.out' }, 0.5);
+
+    // Видео-контейнер: сразу виден кадр (poster), запуск с небольшой задержкой
+    const video = document.getElementById('contactsVideo');
+    if (video) {
+      setTimeout(() => video.play().catch(() => {}), 1000);
+    }
+
+    // Декоративные фигуры-рамка вокруг видео (референс — /Frame 53 (2).png,
+    // 1440×834). Россыпь по краям body, центральный канал пуст — там видео 450×700.
+    // Позиции у текстовых блоков сдвинуты в пустые промежутки, чтобы не лезть под текст.
+    const CONTACTS_FIGS = [
+      // верхняя полоса
+      { t: "star5",  x: 2.4,  y: 6,    s: 56, c: "#2222e0" },
+      { t: "star5",  x: 4.5,  y: 31,   s: 66, c: "#e01b1b" },
+      { t: "dot",    x: 27,   y: 2,    s: 24, c: "#ff2e93" },
+      { t: "dot",    x: 40,   y: 4,    s: 26, c: "#a44bf0" },
+      { t: "dot",    x: 56,   y: 4,    s: 30, c: "#5fe3d0" },
+      { t: "star5",  x: 70,   y: 3,    s: 34, c: "#9ee43a" },
+      { t: "dot",    x: 85,   y: 2,    s: 26, c: "#a44bf0" },
+      { t: "spark8", x: 16,   y: 34,   s: 78, c: "#f2c94c" },
+      { t: "star5",  x: 34,   y: 17,   s: 56, c: "#7fb2f0" },
+      { t: "spark8", x: 78.5, y: 17,   s: 70, c: "#e01b1b" },
+      { t: "spark8", x: 94.5, y: 16,   s: 76, c: "#111111" },
+      { t: "spark8", x: 97,   y: 27,   s: 46, c: "#f2912b" },
+      // верх-середина
+      { t: "spark8", x: 31.6, y: 33.5, s: 96, c: "#5fe3d0" },
+      { t: "spark8", x: 70,   y: 28,   s: 80, c: "#5fe3d0" },
+      { t: "dot",    x: 80,   y: 30.5, s: 28, c: "#f2912b" },
+      { t: "dot",    x: 88.5, y: 34,   s: 60, c: "#111111" },
+      { t: "spark8", x: 11,   y: 41,   s: 56, c: "#111111" },
+      { t: "star5",  x: 24.6, y: 37,   s: 92, c: "#2222e0" },
+      { t: "star5",  x: 5,    y: 40,   s: 34, c: "#9ee43a" },
+      { t: "dot",    x: 15,   y: 58,   s: 26, c: "#ff2e93" },
+      // середина (боковые)
+      { t: "dot",    x: 2,    y: 56,   s: 30, c: "#ff2e93" },
+      { t: "star5",  x: 18,   y: 60.5, s: 40, c: "#9ee43a" },
+      { t: "dot",    x: 65,   y: 49,   s: 56, c: "#a44bf0" },
+      { t: "star5",  x: 78,   y: 40,   s: 40, c: "#ff79c0" },
+      { t: "star5",  x: 98,   y: 45,   s: 36, c: "#5fe3d0" },
+      // нижняя-середина
+      { t: "star5",  x: 9,    y: 68,   s: 44, c: "#2222e0" },
+      { t: "star5",  x: 27,   y: 71,   s: 88, c: "#f2c94c" },
+      { t: "dot",    x: 80,   y: 67,   s: 22, c: "#c0152b" },
+      { t: "spark8", x: 89.5, y: 68,   s: 92, c: "#f2912b" },
+      { t: "spark8", x: 72,   y: 74,   s: 84, c: "#27ae60" },
+      // нижняя полоса
+      { t: "dot",    x: 4,    y: 95,   s: 52, c: "#5fe3d0" },
+      { t: "spark8", x: 13,   y: 92,   s: 56, c: "#27ae60" },
+      { t: "dot",    x: 20,   y: 95,   s: 28, c: "#7fb2f0" },
+      { t: "star5",  x: 31,   y: 92,   s: 56, c: "#e01b1b" },
+      { t: "dot",    x: 59,   y: 96,   s: 52, c: "#111111" },
+      { t: "dot",    x: 77,   y: 95,   s: 26, c: "#f2912b" },
+      { t: "star5",  x: 83,   y: 85,   s: 40, c: "#2222e0" },
+      { t: "spark8", x: 96,   y: 89,   s: 70, c: "#111111" },
+    ];
+    buildFigures(document.getElementById('contactsFigures'), CONTACTS_FIGS);
+  </script>
+</body>
+</html>

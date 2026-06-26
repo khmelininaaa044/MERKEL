@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>О нас — MERKEL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Inter:wght@400;500;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="header__logo">MERKEL</a>
+    <nav class="header__nav">
+      <a href="about.html" class="header__link header__link--active">о нас</a>
+      <a href="catalog.html" class="header__link">коллекция</a>
+      <a href="contacts.html" class="header__link">контакты</a>
+      <a href="engraving.html" class="header__link">гравюра</a>
+    </nav>
+  </header>
+
+  <main class="page-content">
+
+    <section class="about-page__cube">
+      <div class="about-page__cube-stage">
+        <div class="about-page__cube-figures" id="cubeFigures" aria-hidden="true"></div>
+        <h1 class="about-page__title">Ритуал <br> который начинается с первого вдоха.</h1>
+        <video
+          id="aboutCubeVideo"
+          src="video/about-cube.mp4"
+          poster="images/about-cube-poster.webp"
+          muted
+          loop
+          playsinline
+          preload="auto"
+        ></video>
+      </div>
+    </section>
+
+    <section class="about-page__content">
+      <p class="about-page__text about-page__text-left">Каждый наш аромат рождается из желания дать тебе нечто большее, чем просто <br> флакон. Мы тщательно отбираем ингредиенты по всему миру, работаем с лучшими<br> парфюмерами и уделяем внимание каждой детали — от состава до упаковки.</p>
+      <p class="about-page__text about-page__text-right">Мы создаём парфюмерию для тех, кто устал от одинаковых запахов.</p>
+      <p class="about-page__text about-page__text-left">Здесь ты найдёшь не просто духи. Ты найдёшь аромат, который будет<br> рассказывать о тебе ещё до того, как ты скажешь первое слово.</p>
+    </section>
+
+    <section class="about-page__photo">
+      <img loading="lazy" decoding="async" width="1440" height="647" src="images/about-photo.webp" alt="" />
+    </section>
+
+    <section class="about-page__footer-text">
+      <p>Момент перед выходом.<br>Перед встречей.<br>Перед новой историей.</p>
+      <p class="about-page__brand">MERKEL Parfums</p>
+    </section>
+
+  </main>
+
+  <script type="module">
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    import { buildFigures } from "/js/figures.js";
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.about-page__title', { y: 50, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.2 });
+    document.querySelectorAll('.about-page__text-left, .about-page__text-right').forEach(el => {
+      gsap.from(el, {
+        scrollTrigger: { trigger: el, start: 'top 80%' },
+        y: 40, opacity: 0, duration: 0.9, ease: 'power2.out',
+      });
+    });
+
+    // Видео-куб: на странице сразу виден кадр (poster), запуск с небольшой задержкой
+    const cube = document.getElementById('aboutCubeVideo');
+    if (cube) {
+      setTimeout(() => cube.play().catch(() => {}), 1000);
+    }
+
+    // Фигуры-рамка вокруг видео (референс — /images/Frame 53 (1).png, 1426×1194)
+    const CUBE_FIGS = [
+      // верхняя полоса
+      { t: "spark8", x: 2.7,  y: 3.2,  s: 85, c: "#f2c94c" },
+      { t: "dot",    x: 12.6, y: 4.9,  s: 46, c: "#111111" },
+      { t: "star5",  x: 28.8, y: 4.6,  s: 62, c: "#7fb2f0" },
+      { t: "dot",    x: 44,   y: 2.3,  s: 22, c: "#ff2e93" },
+      { t: "dot",    x: 85,   y: 1.5,  s: 28, c: "#a44bf0" },
+      { t: "star5",  x: 64,   y: 5,    s: 40, c: "#9ee43a" },
+      { t: "spark8", x: 76.4, y: 5.9,  s: 76, c: "#e01b1b" },
+      { t: "dot",    x: 89,   y: 8.8,  s: 28, c: "#f2912b" },
+      { t: "spark8", x: 96.6, y: 8,    s: 70, c: "#111111" },
+      // верх-середина
+      { t: "star5",  x: 3.4,  y: 9.9,  s: 62, c: "#e01b1b" },
+      { t: "dot",    x: 46.6, y: 15.9, s: 30, c: "#a44bf0" },
+      { t: "star5",  x: 84.5, y: 13.4, s: 36, c: "#ff79c0" },
+      { t: "star5",  x: 97.7, y: 15.5, s: 40, c: "#f2912b" },
+      { t: "star5",  x: 2.2,  y: 22.6, s: 44, c: "#9ee43a" },
+      { t: "spark8", x: 24.9, y: 22.6, s: 95, c: "#5fe3d0" },
+      { t: "spark8", x: 38.4, y: 20.8, s: 58, c: "#27ae60" },
+      { t: "dot",    x: 54.1, y: 20.5, s: 46, c: "#5fe3d0" },
+      { t: "star5",  x: 66.3, y: 21.9, s: 92, c: "#2222e0" },
+      { t: "dot",    x: 79.2, y: 22.2, s: 24, c: "#e01b1b" },
+      { t: "dot",    x: 89.4, y: 24.3, s: 62, c: "#111111" },
+      { t: "spark8", x: 11.6, y: 25,   s: 62, c: "#111111" },
+      // середина
+      { t: "dot",    x: 18.8, y: 34.5, s: 28, c: "#ff2e93" },
+      { t: "star5",  x: 10.9, y: 38.9, s: 40, c: "#9ee43a" },
+      { t: "dot",    x: 2.1,  y: 39.4, s: 30, c: "#ff2e93" },
+      { t: "dot",    x: 79.6, y: 32.5, s: 48, c: "#a44bf0" },
+      { t: "star5",  x: 97.8, y: 31.7, s: 30, c: "#5fe3d0" },
+      { t: "spark8", x: 90.1, y: 36,   s: 80, c: "#f2912b" },
+      { t: "star5",  x: 79.9, y: 44.4, s: 88, c: "#f2c94c" },
+      { t: "star5",  x: 90.1, y: 44.2, s: 40, c: "#2222e0" },
+      { t: "star5",  x: 20.3, y: 44.2, s: 48, c: "#2222e0" },
+      { t: "spark8", x: 9.1,  y: 50.7, s: 62, c: "#27ae60" },
+      { t: "dot",    x: 87.5, y: 52.3, s: 26, c: "#f2912b" },
+      // низ-середина
+      { t: "dot",    x: 19.5, y: 60.7, s: 26, c: "#7fb2f0" },
+      { t: "dot",    x: 8.4,  y: 62.4, s: 52, c: "#111111" },
+      { t: "spark8", x: 97.3, y: 57.8, s: 64, c: "#111111" },
+      { t: "dot",    x: 2.1,  y: 71.2, s: 44, c: "#5fe3d0" },
+      { t: "spark8", x: 81.5, y: 65.2, s: 62, c: "#e01b1b" },
+      { t: "spark8", x: 89.6, y: 68.5, s: 95, c: "#9ee43a" },
+      { t: "spark8", x: 19.1, y: 74.9, s: 62, c: "#111111" },
+      { t: "star5",  x: 83.4, y: 75.8, s: 92, c: "#2222e0" },
+      { t: "spark8", x: 8.3,  y: 79.1, s: 62, c: "#27ae60" },
+      { t: "star5",  x: 98.5, y: 80.8, s: 36, c: "#5fe3d0" },
+      // нижняя полоса
+      { t: "dot",    x: 2.8,  y: 87.8, s: 28, c: "#ff79c0" },
+      { t: "spark8", x: 77.8, y: 85,   s: 92, c: "#ff2e93" },
+      { t: "dot",    x: 90.5, y: 87.1, s: 62, c: "#111111" },
+      { t: "dot",    x: 27.5, y: 86.3, s: 28, c: "#ff2e93" },
+      { t: "star5",  x: 53.6, y: 87.5, s: 56, c: "#e01b1b" },
+      { t: "star5",  x: 62.3, y: 87.5, s: 40, c: "#2222e0" },
+      { t: "star5",  x: 17,   y: 92.5, s: 96, c: "#111111" },
+      { t: "star5",  x: 6.2,  y: 96.7, s: 36, c: "#2222e0" },
+      { t: "dot",    x: 32.4, y: 93.6, s: 52, c: "#a44bf0" },
+      { t: "spark8", x: 39.4, y: 96.1, s: 76, c: "#f2912b" },
+      { t: "dot",    x: 51.8, y: 96.3, s: 24, c: "#c0152b" },
+      { t: "spark8", x: 60.2, y: 95,   s: 84, c: "#5fe3d0" },
+      { t: "star5",  x: 76.8, y: 93.8, s: 70, c: "#f2c94c" },
+      { t: "star5",  x: 84.5, y: 96.1, s: 40, c: "#2222e0" },
+      { t: "dot",    x: 96.6, y: 92.1, s: 52, c: "#a44bf0" },
+    ];
+    buildFigures(document.getElementById('cubeFigures'), CUBE_FIGS);
+  </script>
+</body>
+</html>
